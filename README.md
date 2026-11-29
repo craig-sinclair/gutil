@@ -1,5 +1,14 @@
 # Gutil
 
+Gutil provides reusable utility logic for the Haskell programming language, such as common testing helpers.
+
+## Repository Overview
+
+- `src` contains all modules.
+    - `Testing.hs`: re-usable testing functions (eg `assertTrue`, and `assertEquals`).
+- `test` contains all testing.
+- `gutil.cabal` contains configuration/metadata for the project.
+
 ## Helpful Commands for Development
 
 ```bash
@@ -12,3 +21,12 @@ cabal outdated        # show dependencies behind latest release
 cabal gen-bounds      # suggest bounds for dependencies lacking them
 
 ```
+
+## Create Documentation Locally
+
+```bash
+cabal haddock
+```
+
+Build locally, which outputs directory where documentation is created (within `dist-newstyle/`).
+Then, open the `index.html` file within a browser.
