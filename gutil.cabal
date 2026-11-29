@@ -23,10 +23,10 @@ name:               gutil
 version:            0.1.0.0
 
 -- A short (one-line) description of the package.
--- synopsis:
+synopsis:          Reuasble helpers and test utilities for Haskell language.
 
 -- A longer description of the package.
--- description:
+description:       Gutil is a small collection of reusable helpers and test utilities.
 
 -- The license under which the package is released.
 license:            MIT
@@ -35,10 +35,14 @@ license:            MIT
 license-file:       LICENSE
 
 -- The package author(s).
-author:             craig-sinclair
+author:             Craig Sinclair
 
 -- An email address to which users can send suggestions, bug reports, and patches.
-maintainer:         craigsincy152@gmail.com
+maintainer:         craig.a.sinclair04@gmail.com
+
+homepage:           https://github.com/craig-sinclair/gutil
+
+bug-reports:        https://github.com/craig-sinclair/gutil/issues
 
 -- A copyright notice.
 -- copyright:
@@ -50,15 +54,27 @@ extra-doc-files:    README.md
 -- Extra source files to be distributed with the package, such as examples, or a tutorial module.
 -- extra-source-files:
 
+category:           Development, Testing
+
+source-repository head
+    type:     git
+    location: https://github.com/craig-sinclair/gutil
+
+common shared
+    default-language: Haskell2010
+    ghc-options:      -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints
+
 common warnings
     ghc-options: -Wall
 
 library
     -- Import common warning flags.
-    import:           warnings
+    import:           shared
+
+    hs-source-dirs:   src
 
     -- Modules exported by the library.
-    exposed-modules:  MyLib
+    exposed-modules:  Gutil.Testing
 
     -- Modules included in this library but not exported.
     -- other-modules:
