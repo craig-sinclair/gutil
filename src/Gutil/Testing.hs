@@ -4,6 +4,8 @@ module Gutil.Testing
   , assertFalse
   , assertNothing
   , assertNotNothing
+  , assertEquals
+  , assertNotEquals
   , runTests
   ) where
 
@@ -25,6 +27,12 @@ assertNothing name _ = Test name (Left "expected nothing")
 assertNotNothing :: String -> Maybe a -> Test
 assertNotNothing name Nothing = Test name (Left "expected not nothing")
 assertNotNothing name _ = Test name (Right ())
+
+assertEquals :: (Eq a) => String -> a -> a -> Test
+assertEquals name x y = Test name (if x == y then Right () else Left "not equal")
+
+assertNotEquals :: (Eq a) => String -> a -> a -> Test
+assertNotEquals name x y = Test name (if x == y then Left "equal" else Right ())
 
 report :: Test -> IO Bool
 report (Test n (Right ())) = putStrLn ("PASS " ++ n) >> pure True
