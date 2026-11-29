@@ -1,11 +1,26 @@
 module Gutil.Testing
-  ( assertTrue
+  ( Test
+  , assertTrue
   , assertFalse
+  , runTests
   ) where
 
-assertTrue :: Bool -> Bool
-assertTrue x = if x then True else False
+import Control.Monad (unless)
+import System.Exit (exitFailure)
 
-assertFalse :: Bool -> Bool
-assertFalse x = if x then False else True
+data Test = Test String (Either String())
+
+assertTrue :: String -> Bool -> Test
+assertTrue name x = Test name (if x then Right () else Left "expected true")
+
+assertFalse :: String -> Bool -> Test
+assertFalse name x = Test name (if x then Left "expected false" else Right ())
+
+runTests :: [Test] -> IO ()
+runTests tests = do
+  results <- mapM report tests
+  unless (and results) exitFailure
+  where
+    report (Test n (Right ())) = putStrLn ("PASS " ++ n) >> pure True
+    report (Test n (Left reason)) = putStrLn ("FAIL " ++ n ++ ": " ++ reason) >> pure False
 
