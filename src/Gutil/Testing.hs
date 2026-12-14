@@ -6,6 +6,7 @@ module Gutil.Testing
   , assertNotNothing
   , assertEquals
   , assertNotEquals
+  , testResult
   , runTests
   ) where
 
@@ -28,11 +29,20 @@ assertNotNothing :: String -> Maybe a -> Test
 assertNotNothing name Nothing = Test name (Left "expected not nothing")
 assertNotNothing name _ = Test name (Right ())
 
-assertEquals :: (Eq a) => String -> a -> a -> Test
-assertEquals name x y = Test name (if x == y then Right () else Left "not equal")
+assertEquals :: (Eq a, Show a) => String -> a -> a -> Test
+assertEquals name expected actual
+  | expected == actual = Test name (Right ())
+  | otherwise =
+      Test name (Left ("expected " ++ show expected ++ ", got " ++ show actual))
 
-assertNotEquals :: (Eq a) => String -> a -> a -> Test
-assertNotEquals name x y = Test name (if x == y then Left "equal" else Right ())
+assertNotEquals :: (Eq a, Show a) => String -> a -> a -> Test
+assertNotEquals name unexpected actual
+  | unexpected /= actual = Test name (Right ())
+  | otherwise = Test name (Left ("expected a value other than " ++ show unexpected))
+
+-- | The name of a test and its outcome, with the reason if it failed.
+testResult :: Test -> (String, Either String ())
+testResult (Test name outcome) = (name, outcome)
 
 report :: Test -> IO Bool
 report (Test n (Right ())) = putStrLn ("PASS " ++ n) >> pure True
